@@ -1,127 +1,37 @@
-<style>
-@media screen {
-  body { color: #111; line-height: 1.5; font-family: system-ui, Segoe UI, Roboto, sans-serif; }
-  .cover-page { text-align: center; padding: 4em 1.5em 3em; margin-bottom: 1em; border-bottom: 2px solid #111; }
-  .cover-page h1 { border: none; font-size: 2.2em; margin: 0.5em 0 0; padding: 0; letter-spacing: -0.02em; }
-  .cover-logo { display: block; margin: 0 auto 1.25em; width: 320px; max-width: 90%; height: auto; }
-  .cover-author { font-size: 1.1em; margin-top: 2.5em; color: #333; }
-  h2 { border-left: 4px solid #326ce5; padding-left: 0.55em; margin-top: 1.5em; margin-bottom: 0.6em; }
-  h3 { margin-top: 1em; margin-bottom: 0.4em; font-size: 1.05em; color: #222; }
-  h2 + ol { margin: 0 0 1.5em 0; padding-left: 1.6em; }
-  h2 + ol li, nav.print-toc ol li { margin: 0.4em 0; }
-  h2 + ol a, nav.print-toc a { color: #1d4ed8; text-decoration: none; }
-  h2 + ol a:hover, nav.print-toc a:hover { text-decoration: underline; }
-  table { border-collapse: collapse; width: 100%; margin: 0.5em 0 1em; font-size: 0.95em; }
-  th, td { border: 1px solid #444; padding: 0.4em 0.55em; vertical-align: top; }
-  th { background: #e5e7eb; font-weight: 700; }
-  code { font-family: Consolas, Monaco, monospace; font-size: 0.9em; }
-  :not(pre) > code { background: #f3f4f6; padding: 0.12em 0.35em; border-radius: 3px; }
-  pre { background: #f3f4f6; border: 1px solid #d1d5db; padding: 0.75em 1em; overflow-x: auto; border-radius: 4px; margin: 0.5em 0 1em; line-height: 1.45; color: #111; }
-  pre code { background: none; padding: 0; }
-  strong, b { font-weight: 700; }
-}
-@media print {
-  @page {
-    size: A4;
-    margin: 14mm 14mm 14mm 14mm;
-  }
-  @page :first {
-    margin-bottom: 14mm;
-  }
-  * { color: #000 !important; box-shadow: none !important; }
-  body { background: transparent !important; }
-  .cover-page { page-break-after: always; min-height: 85vh; padding-top: 20vh; border-bottom: 1pt solid #000; background: transparent !important; }
-  .cover-page h1 { font-size: 22pt; }
-  .cover-logo { width: 280px; max-width: 85%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .cover-author { font-size: 14pt; }
-  /* Each major section (h2) starts on a new page; web view unchanged */
-  h2 {
-    border-left: 3pt solid #000;
-    padding-left: 0.4em;
-    font-size: 13pt;
-    break-before: page;
-    page-break-before: always;
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-  h2:first-of-type,
-  h2.no-print-break {
-    break-before: avoid;
-    page-break-before: avoid;
-  }
-  h3 {
-    break-after: avoid;
-    page-break-after: avoid;
-    font-size: 11pt;
-  }
-  h2 + p, h2 + ul, h2 + ol, h3 + p, h3 + ul {
-    break-before: avoid;
-    page-break-before: avoid;
-  }
-  h2 + ol { page-break-inside: avoid; margin-bottom: 1em; }
-  nav.print-toc { page-break-inside: avoid; margin-bottom: 1em; }
-  nav.print-toc ol { margin: 0; padding-left: 1.6em; font-size: 9.5pt; list-style: decimal; }
-  nav.print-toc a {
-    text-decoration: none;
-    color: #000 !important;
-  }
-  table, th, td { border: 1pt solid #000 !important; }
-  th { background: #ddd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  pre {
-    border: 1pt solid #000 !important;
-    background: #eee !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    font-size: 8pt;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-  }
-  table { break-inside: avoid; page-break-inside: avoid; font-size: 9pt; }
-  a { text-decoration: underline; }
-  a[href^="#"]::after { content: ""; }
-}
-</style>
+<p align="center">
+  <img src="kubernetes_logo_icon_168360.svg" alt="Kubernetes" width="320" />
+</p>
 
-<div class="cover-page">
+# Kubernetes Quick Reference Guide
 
-<img class="cover-logo" src="kubernetes_logo_icon_168360.svg" alt="Kubernetes" />
-
-<h1>Kubernetes Quick Reference Guide</h1>
-
-<p class="cover-author"><strong>Prepared by:</strong> Amit Rupanwar</p>
-
-</div>
+**Prepared by:** Amit Rupanwar
 
 ---
 
-<h2 class="no-print-break">Table of Contents</h2>
+## Table of Contents
 
-<nav class="print-toc">
-<ol>
-<li><a href="#what-why-kubernetes">What and why Kubernetes</a></li>
-<li><a href="#cluster-kubectl">Cluster, kubectl, and local development</a></li>
-<li><a href="#get-describe">Get, describe, and namespaces</a></li>
-<li><a href="#pods">Pods</a></li>
-<li><a href="#deployments">Deployments, scale, and rollouts</a></li>
-<li><a href="#services">Services and labels</a></li>
-<li><a href="#exec-logs">Exec, logs, and port-forward</a></li>
-<li><a href="#yaml-apply">YAML apply and delete</a></li>
-<li><a href="#configmaps-secrets">ConfigMaps and Secrets</a></li>
-<li><a href="#storage">Storage, quotas, and limits</a></li>
-<li><a href="#ingress">Ingress (overview)</a></li>
-<li><a href="#cleanup-and-system">Cleanup and System</a></li>
-<li><a href="#common-errors">Common errors, mistakes and troubleshooting</a></li>
-<li><a href="#quick-recipes">Quick Recipes</a></li>
-<li><a href="#tips">Tips</a></li>
-<li><a href="#alternatives-competitors">Alternatives and competitors</a></li>
-</ol>
-</nav>
+1. [What and why Kubernetes](#what-why-kubernetes)
+2. [Cluster, kubectl, and local development](#cluster-kubectl)
+3. [Get, describe, and namespaces](#get-describe)
+4. [Pods](#pods)
+5. [Deployments, scale, and rollouts](#deployments)
+6. [Services and labels](#services)
+7. [Exec, logs, and port-forward](#exec-logs)
+8. [YAML apply and delete](#yaml-apply)
+9. [ConfigMaps and Secrets](#configmaps-secrets)
+10. [Storage, quotas, and limits](#storage)
+11. [Ingress (overview)](#ingress)
+12. [Cleanup and System](#cleanup-and-system)
+13. [Common errors, mistakes and troubleshooting](#common-errors)
+14. [Quick Recipes](#quick-recipes)
+15. [Tips](#tips)
+16. [Alternatives and competitors](#alternatives-competitors)
 
 ---
+<a id="what-why-kubernetes"></a>
 
-<h2 id="what-why-kubernetes">What and why Kubernetes</h2>
+## What and why Kubernetes
+
 
 ### What is Kubernetes?
 
@@ -176,7 +86,10 @@ YAML manifests  →  kubectl apply  →  API server  →  controllers  →  pods
 
 ---
 
-<h2 id="cluster-kubectl">Cluster, kubectl, and local development</h2>
+<a id="cluster-kubectl"></a>
+
+## Cluster, kubectl, and local development
+
 
 **Context** (in `~/.kube/config`) picks which cluster, user, and default namespace you target.
 
@@ -221,7 +134,10 @@ kind delete cluster
 
 ---
 
-<h2 id="get-describe">Get, describe, and namespaces</h2>
+<a id="get-describe"></a>
+
+## Get, describe, and namespaces
+
 
 **get** — short table (name, status, age). **describe** — full detail plus **Events** at the bottom (best first step when something fails).
 
@@ -262,7 +178,10 @@ kubectl get pods --all-namespaces    # Everything cluster-wide
 
 ---
 
-<h2 id="pods">Pods</h2>
+<a id="pods"></a>
+
+## Pods
+
 
 Smallest deployable unit; one or more containers sharing network/storage. For production apps, use a **Deployment** (or StatefulSet) instead of a standalone Pod — bare Pods are not recreated if the node fails.
 
@@ -298,7 +217,10 @@ kubectl delete -f pod.yaml           # Delete from file
 
 ---
 
-<h2 id="deployments">Deployments, scale, and rollouts</h2>
+<a id="deployments"></a>
+
+## Deployments, scale, and rollouts
+
 
 Manages ReplicaSets; desired vs actual replica count (self-healing). You change **Deployments**; Kubernetes creates/updates **ReplicaSets** behind the scenes (one RS per rollout revision).
 
@@ -376,7 +298,10 @@ kubectl get pods -w                  # Watch pods during rollout (Ctrl+C)
 
 ---
 
-<h2 id="services">Services and labels</h2>
+<a id="services"></a>
+
+## Services and labels
+
 
 Stable network endpoint for pods (selector-based).
 
@@ -458,7 +383,10 @@ Deployments and Services match pods using `spec.selector` / `spec.template.metad
 
 ---
 
-<h2 id="exec-logs">Exec, logs, and port-forward</h2>
+<a id="exec-logs"></a>
+
+## Exec, logs, and port-forward
+
 
 **port-forward** tunnels a port on your laptop to a pod or Service — useful for local debugging when there is no Ingress, LB, or NodePort access.
 
@@ -476,7 +404,10 @@ kubectl port-forward svc/<svc> 8080:80   # localhost:8080 → Service (load-bala
 
 ---
 
-<h2 id="yaml-apply">YAML apply and delete</h2>
+<a id="yaml-apply"></a>
+
+## YAML apply and delete
+
 
 Every manifest has four top-level keys: **apiVersion**, **kind**, **metadata**, **spec**. Use **apply** to create or update idempotently; **create** only once; **replace** overwrites the whole object.
 
@@ -499,7 +430,10 @@ kubectl kustomize ./overlay | kubectl apply -f -   # Kustomize output
 
 ---
 
-<h2 id="configmaps-secrets">ConfigMaps and Secrets</h2>
+<a id="configmaps-secrets"></a>
+
+## ConfigMaps and Secrets
+
 
 **ConfigMap** — non-sensitive config (properties, URLs, feature flags). **Secret** — credentials and tokens (stored as base64 in etcd; use encryption at rest and RBAC in production — base64 is **not** encryption).
 
@@ -529,7 +463,10 @@ Mount in pods as **environment variables** (`configMapKeyRef` / `secretKeyRef`) 
 
 ---
 
-<h2 id="storage">Storage, quotas, and limits</h2>
+<a id="storage"></a>
+
+## Storage, quotas, and limits
+
 
 **PVC** (claim) — what a pod asks for. **PV** (volume) — actual storage bound to a claim. **StorageClass** — template for dynamic provisioning (cloud disk created on demand).
 
@@ -558,7 +495,10 @@ kubectl apply -f limitrange.yaml
 
 ---
 
-<h2 id="ingress">Ingress (overview)</h2>
+<a id="ingress"></a>
+
+## Ingress (overview)
+
 
 Routes HTTP/HTTPS from outside the cluster to Services. Requires an **Ingress controller** (e.g. NGINX, Traefik, cloud LB).
 
@@ -591,7 +531,10 @@ spec:
 
 ---
 
-<h2 id="cleanup-and-system">Cleanup and System</h2>
+<a id="cleanup-and-system"></a>
+
+## Cleanup and System
+
 
 **Deleting a namespace** removes almost everything inside it — fastest way to reset a dev environment. **PVCs and PVs** may survive depending on reclaim policy; check with `kubectl get pv` after namespace delete. Always confirm **context** before destructive commands (`kubectl config current-context`).
 
@@ -638,7 +581,10 @@ kubectl create namespace dev-ns              # Recreate empty namespace
 
 ---
 
-<h2 id="common-errors">Common errors, mistakes and troubleshooting</h2>
+<a id="common-errors"></a>
+
+## Common errors, mistakes and troubleshooting
+
 
 | Error / symptom | Likely cause | What to do |
 |-----------------|--------------|------------|
@@ -668,7 +614,10 @@ kubectl create namespace dev-ns              # Recreate empty namespace
 
 ---
 
-<h2 id="quick-recipes">Quick Recipes</h2>
+<a id="quick-recipes"></a>
+
+## Quick Recipes
+
 
 ### Imperative: deployment + NodePort
 
@@ -726,7 +675,10 @@ kubectl delete -f ./manifests/ -n <ns>   # Or delete namespace
 
 ---
 
-<h2 id="tips">Tips</h2>
+<a id="tips"></a>
+
+## Tips
+
 
 - **Imperative vs declarative:** `create`/`expose` for one-off tries; `apply -f` for anything you will run again or version-control.
 - **Namespaces:** use `-n <ns>` on almost every command when not using `default`.
@@ -754,7 +706,10 @@ kubectl delete -f ./manifests/ -n <ns>   # Or delete namespace
 
 ---
 
-<h2 id="alternatives-competitors">Alternatives and competitors</h2>
+<a id="alternatives-competitors"></a>
+
+## Alternatives and competitors
+
 
 Kubernetes is the dominant orchestrator; other tools solve overlapping problems with different trade-offs.
 

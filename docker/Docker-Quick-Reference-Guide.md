@@ -1,145 +1,40 @@
-<style>
-@media screen {
-  body { color: #111; line-height: 1.5; font-family: system-ui, Segoe UI, Roboto, sans-serif; }
-  .cover-page { text-align: center; padding: 4em 1.5em 3em; margin-bottom: 1em; border-bottom: 2px solid #111; }
-  .cover-page h1 { border: none; font-size: 2.2em; margin: 0.5em 0 0; padding: 0; letter-spacing: -0.02em; }
-  .cover-logo { display: block; margin: 0 auto 1.25em; width: 320px; max-width: 90%; height: auto; }
-  .cover-author { font-size: 1.1em; margin-top: 2.5em; color: #333; }
-  h2 { border-left: 4px solid #2563eb; padding-left: 0.55em; margin-top: 1.5em; margin-bottom: 0.6em; }
-  h3 { margin-top: 1em; margin-bottom: 0.4em; font-size: 1.05em; color: #222; }
-  h2 + ol { margin: 0 0 1.5em 0; padding-left: 1.6em; }
-  h2 + ol li, nav.print-toc ol li { margin: 0.4em 0; }
-  h2 + ol a, nav.print-toc a { color: #1d4ed8; text-decoration: none; }
-  h2 + ol a:hover, nav.print-toc a:hover { text-decoration: underline; }
-  table { border-collapse: collapse; width: 100%; margin: 0.5em 0 1em; font-size: 0.95em; }
-  th, td { border: 1px solid #444; padding: 0.4em 0.55em; vertical-align: top; }
-  th { background: #e5e7eb; font-weight: 700; }
-  code { font-family: Consolas, Monaco, monospace; font-size: 0.9em; }
-  :not(pre) > code { background: #f3f4f6; padding: 0.12em 0.35em; border-radius: 3px; }
-  pre { background: #f3f4f6; border: 1px solid #d1d5db; padding: 0.75em 1em; overflow-x: auto; border-radius: 4px; margin: 0.5em 0 1em; line-height: 1.45; color: #111; }
-  pre code { background: none; padding: 0; }
-  strong, b { font-weight: 700; }
-  .container-state-flow { margin: 1em 0 1.25em; padding: 1em 1.1em; border: 1px solid #d1d5db; border-radius: 6px; background: #fafafa; font-size: 0.92em; }
-  .container-state-flow table.csf-table { width: 100%; border-collapse: collapse; margin: 0.35em 0; border: none; }
-  .container-state-flow table.csf-table td { border: none; padding: 0.4em 0.45em; vertical-align: middle; text-align: center; background: transparent; }
-  .container-state-flow table.csf-table-sub td { border-top: 1px dashed #cbd5e1; padding-top: 0.65em; font-size: 0.95em; }
-  .csf-start { text-align: center; margin: 0 0 0.25em; color: #444; }
-  .csf-box { display: inline-block; padding: 0.45em 0.85em; border: 2px solid #2563eb; border-radius: 6px; background: #eff6ff; font-weight: 700; text-align: center; min-width: 5em; }
-  .csf-box.csf-created { border-color: #64748b; background: #f1f5f9; }
-  .csf-box.csf-running { border-color: #16a34a; background: #f0fdf4; }
-  .csf-box.csf-paused { border-color: #d97706; background: #fffbeb; }
-  .csf-box.csf-exited { border-color: #dc2626; background: #fef2f2; }
-  .csf-box.csf-removed { border-color: #475569; background: #e2e8f0; }
-  .csf-arrow { white-space: nowrap; color: #334155; font-size: 0.95em; }
-  .csf-label { font-family: Consolas, Monaco, monospace; font-size: 0.88em; background: #f3f4f6; padding: 0.1em 0.35em; border-radius: 3px; font-weight: 600; }
-  .csf-note { text-align: center; font-size: 0.88em; color: #555; margin: 0.55em 0 0; }
-}
-@media print {
-  @page {
-    size: A4;
-    margin: 14mm 14mm 14mm 14mm;
-  }
-  @page :first {
-    margin-bottom: 14mm;
-  }
-  * { color: #000 !important; box-shadow: none !important; }
-  body { background: transparent !important; }
-  .cover-page { page-break-after: always; min-height: 85vh; padding-top: 20vh; border-bottom: 1pt solid #000; background: transparent !important; }
-  .cover-page h1 { font-size: 22pt; }
-  .cover-logo { width: 280px; max-width: 85%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .cover-author { font-size: 14pt; }
-  /* Each major section (h2) starts on a new page; web view unchanged */
-  h2 {
-    border-left: 3pt solid #000;
-    padding-left: 0.4em;
-    font-size: 13pt;
-    break-before: page;
-    page-break-before: always;
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-  h2:first-of-type,
-  h2.no-print-break {
-    break-before: avoid;
-    page-break-before: avoid;
-  }
-  h3 {
-    break-after: avoid;
-    page-break-after: avoid;
-    font-size: 11pt;
-  }
-  h2 + p, h2 + ul, h2 + ol, h3 + p, h3 + ul {
-    break-before: avoid;
-    page-break-before: avoid;
-  }
-  h2 + ol { page-break-inside: avoid; margin-bottom: 1em; }
-  nav.print-toc { page-break-inside: avoid; margin-bottom: 1em; }
-  nav.print-toc ol { margin: 0; padding-left: 1.6em; font-size: 9.5pt; list-style: decimal; }
-  nav.print-toc a {
-    text-decoration: none;
-    color: #000 !important;
-  }
-  table:not(.csf-table), table:not(.csf-table) th, table:not(.csf-table) td { border: 1pt solid #000 !important; }
-  th { background: #ddd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  pre { border: 1pt solid #000 !important; background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  pre { break-inside: avoid; page-break-inside: avoid; font-size: 8pt; white-space: pre-wrap; word-wrap: break-word; }
-  table:not(.csf-table) { break-inside: avoid; page-break-inside: avoid; font-size: 9pt; }
-  a { text-decoration: underline; }
-  a[href^="#"]::after { content: ""; }
-  .container-state-flow {
-    break-inside: avoid; page-break-inside: avoid;
-    border: 1pt solid #000 !important; background: #f5f5f5 !important;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    padding: 0.65em; margin: 0.65em 0 1em; font-size: 8.5pt;
-  }
-  .container-state-flow table.csf-table td { border: none !important; background: transparent !important; padding: 0.3em 0.35em; }
-  .container-state-flow table.csf-table-sub td { border-top: 1pt dashed #666 !important; }
-  .csf-box { display: inline-block; border: 1.5pt solid #000 !important; background: #eee !important; padding: 0.3em 0.55em; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .csf-label { background: #ddd !important; font-family: Consolas, Monaco, monospace; font-size: 0.9em; padding: 0.05em 0.25em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
-</style>
+<p align="center">
+  <img src="docker-logo-deep-blue.svg" alt="Docker" width="320" />
+</p>
 
-<div class="cover-page">
+# Docker Quick Reference Guide
 
-<img class="cover-logo" src="docker-logo-deep-blue.svg" alt="Docker" />
-
-<h1>Docker Quick Reference Guide</h1>
-
-<p class="cover-author"><strong>Prepared by:</strong> Amit Rupanwar</p>
-
-</div>
+**Prepared by:** Amit Rupanwar
 
 ---
 
-<h2 class="no-print-break">Table of Contents</h2>
+## Table of Contents
 
-<nav class="print-toc">
-<ol>
-<li><a href="#what-why-docker">What and why Docker</a></li>
-<li><a href="#info-and-version">Info and Version</a></li>
-<li><a href="#docker-daemon-service">Docker daemon (Linux)</a></li>
-<li><a href="#images">Images</a></li>
-<li><a href="#containers-run">Containers - Run</a></li>
-<li><a href="#containers-lifecycle">Containers - Lifecycle</a></li>
-<li><a href="#containers-inspect-and-logs">Containers - Inspect and Logs</a></li>
-<li><a href="#exec-and-copy">Exec and Copy</a></li>
-<li><a href="#volumes">Volumes</a></li>
-<li><a href="#networks">Networks</a></li>
-<li><a href="#build-dockerfile">Build (Dockerfile)</a></li>
-<li><a href="#docker-hub-and-registry">Docker Hub and Registry</a></li>
-<li><a href="#docker-compose">Docker Compose</a></li>
-<li><a href="#docker-swarm-service">Docker Swarm (docker service)</a></li>
-<li><a href="#cleanup-and-system">Cleanup and System</a></li>
-<li><a href="#quick-recipes">Quick Recipes</a></li>
-<li><a href="#common-errors">Common errors, mistakes and troubleshooting</a></li>
-<li><a href="#tips">Tips</a></li>
-<li><a href="#alternatives-competitors">Alternatives and competitors</a></li>
-</ol>
-</nav>
+1. [What and why Docker](#what-why-docker)
+2. [Info and Version](#info-and-version)
+3. [Docker daemon (Linux)](#docker-daemon-service)
+4. [Images](#images)
+5. [Containers - Run](#containers-run)
+6. [Containers - Lifecycle](#containers-lifecycle)
+7. [Containers - Inspect and Logs](#containers-inspect-and-logs)
+8. [Exec and Copy](#exec-and-copy)
+9. [Volumes](#volumes)
+10. [Networks](#networks)
+11. [Build (Dockerfile)](#build-dockerfile)
+12. [Docker Hub and Registry](#docker-hub-and-registry)
+13. [Docker Compose](#docker-compose)
+14. [Docker Swarm (docker service)](#docker-swarm-service)
+15. [Cleanup and System](#cleanup-and-system)
+16. [Quick Recipes](#quick-recipes)
+17. [Common errors, mistakes and troubleshooting](#common-errors)
+18. [Tips](#tips)
+19. [Alternatives and competitors](#alternatives-competitors)
 
 ---
+<a id="what-why-docker"></a>
 
-<h2 id="what-why-docker">What and why Docker</h2>
+## What and why Docker
+
 
 ### What is Docker?
 
@@ -192,7 +87,10 @@ Dockerfile  →  docker build  →  image  →  docker run  →  container
 
 ---
 
-<h2 id="info-and-version">Info and Version</h2>
+<a id="info-and-version"></a>
+
+## Info and Version
+
 
 ```bash
 docker version                       # Client and server (daemon) versions
@@ -204,7 +102,10 @@ docker --context <name> info         # Info for remote / alternate daemon
 
 ---
 
-<h2 id="docker-daemon-service" class="no-print-break">Docker daemon (Linux)</h2>
+<a id="docker-daemon-service"></a>
+
+## Docker daemon (Linux)
+
 
 ```bash
 sudo service docker start          # Start Docker engine (SysV) — also: stop, restart, status
@@ -219,7 +120,10 @@ docker service create ...          # Swarm app — no "docker service start"
 
 ---
 
-<h2 id="images">Images</h2>
+<a id="images"></a>
+
+## Images
+
 
 An **image** is a read-only template (layers + metadata). A **container** is a running (or stopped) instance of an image with a writable layer on top.
 
@@ -257,7 +161,10 @@ nginx@sha256:abc...                  # Immutable digest (not a tag)
 
 ---
 
-<h2 id="containers-run">Containers - Run</h2>
+<a id="containers-run"></a>
+
+## Containers - Run
+
 
 **`docker run`** = `create` + `start` in one step. **`docker create`** only reserves the container; use **`start`** when you want to control startup timing.
 
@@ -340,7 +247,10 @@ docker run -l key=value <image>      # Metadata label
 
 ---
 
-<h2 id="containers-lifecycle">Containers - Lifecycle</h2>
+<a id="containers-lifecycle"></a>
+
+## Containers - Lifecycle
+
 
 **`docker ps`** — short list of running containers. **`docker inspect`** — full JSON (config, mounts, networks, exit code). Use **`ps -a`** to see exited containers and their exit codes.
 
@@ -414,7 +324,10 @@ docker container prune               # Remove all stopped containers
 
 ---
 
-<h2 id="containers-inspect-and-logs">Containers - Inspect and Logs</h2>
+<a id="containers-inspect-and-logs"></a>
+
+## Containers - Inspect and Logs
+
 
 **`logs`** — application stdout/stderr. **`inspect`** — how Docker configured the container. **`stats`** — live CPU/memory. **`events`** — stream of daemon activity (create, die, pull, etc.).
 
@@ -439,7 +352,10 @@ docker events --filter "container=<name>"
 
 ---
 
-<h2 id="exec-and-copy" class="no-print-break">Exec and Copy</h2>
+<a id="exec-and-copy"></a>
+
+## Exec and Copy
+
 
 **`exec`** runs a new process inside an already **running** container (debug shell, one-off command). **`cp`** copies files between host and container without rebuilding the image.
 
@@ -457,7 +373,10 @@ docker cp <container>:/etc/app ./backup/   # Copy directory
 
 ---
 
-<h2 id="volumes">Volumes</h2>
+<a id="volumes"></a>
+
+## Volumes
+
 
 **Named volume** — managed by Docker, survives `docker rm` (best for databases). **Bind mount** — host path mapped into container (config, source code). **Anonymous volume** — removed with `docker rm -v` unless referenced elsewhere.
 
@@ -494,7 +413,10 @@ docker run --name db2 -e MYSQL_ROOT_PASSWORD=root -d -v dbvol:/var/lib/mysql mys
 
 ---
 
-<h2 id="networks">Networks</h2>
+<a id="networks"></a>
+
+## Networks
+
 
 Default **`bridge`** network isolates containers unless linked. **Custom bridge** (`docker network create`) gives **DNS by container name** — containers reach each other as `http://apache7`, not `localhost`.
 
@@ -531,7 +453,10 @@ curl http://apache7                  # Same network: resolve by container name
 
 ---
 
-<h2 id="build-dockerfile">Build (Dockerfile)</h2>
+<a id="build-dockerfile"></a>
+
+## Build (Dockerfile)
+
 
 **Build context** (usually `.`) is the folder sent to the daemon — only files in context can be `COPY`/`ADD`. Smaller context (`.dockerignore`) means faster, safer builds.
 
@@ -598,7 +523,10 @@ ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 
 ---
 
-<h2 id="docker-hub-and-registry">Docker Hub and Registry</h2>
+<a id="docker-hub-and-registry"></a>
+
+## Docker Hub and Registry
+
 
 Docker Hub (`hub.docker.com`) is the default public registry. CLI commands work with Docker Hub and any compatible registry (Harbor, ECR, ACR, GCR, etc.) by changing the image hostname.
 
@@ -692,7 +620,10 @@ Use digests in production instead of floating tags like `latest`.
 
 ---
 
-<h2 id="docker-compose">Docker Compose</h2>
+<a id="docker-compose"></a>
+
+## Docker Compose
+
 
 **Compose** runs multi-container apps from one YAML file: builds/pulls images, creates a private network, wires env/volumes/ports. One project = one default network; **service names are hostnames**.
 
@@ -777,7 +708,10 @@ docker compose push             # Push services that have image: set
 
 ---
 
-<h2 id="docker-swarm-service">Docker Swarm (docker service)</h2>
+<a id="docker-swarm-service"></a>
+
+## Docker Swarm (docker service)
+
 
 Orchestrates replicated **services** (tasks), not single containers. Requires `docker swarm init` first.
 
@@ -823,7 +757,10 @@ Multi-host Swarm often uses an **overlay** network: `docker network create -d ov
 
 ---
 
-<h2 id="cleanup-and-system">Cleanup and System</h2>
+<a id="cleanup-and-system"></a>
+
+## Cleanup and System
+
 
 **Prune** removes unused objects — safe for dangling images; **`prune -a --volumes`** can delete data you still need. Check with **`docker system df`** first.
 
@@ -869,7 +806,10 @@ docker context create remote --docker host=ssh://user@host
 
 ---
 
-<h2 id="quick-recipes">Quick Recipes</h2>
+<a id="quick-recipes"></a>
+
+## Quick Recipes
+
 
 ### Apache on custom port
 
@@ -917,7 +857,10 @@ docker run -d -p 8080:8080 myuser/myapp:1.0
 
 ---
 
-<h2 id="common-errors">Common errors, mistakes and troubleshooting</h2>
+<a id="common-errors"></a>
+
+## Common errors, mistakes and troubleshooting
+
 
 | Error / symptom | Likely cause | What to do |
 |-----------------|--------------|------------|
@@ -952,7 +895,10 @@ docker run -d -p 8080:8080 myuser/myapp:1.0
 
 ---
 
-<h2 id="tips">Tips</h2>
+<a id="tips"></a>
+
+## Tips
+
 
 - **Image vs container:** changing a running container does not change the image — `commit` or rebuild with Dockerfile to persist changes.
 - **Name containers** (`--name`) for easier `exec`, `logs`, and `inspect`.
@@ -980,7 +926,10 @@ docker run -d -p 8080:8080 myuser/myapp:1.0
 
 ---
 
-<h2 id="alternatives-competitors">Alternatives and competitors</h2>
+<a id="alternatives-competitors"></a>
+
+## Alternatives and competitors
+
 
 Docker popularized containers; many tools use the same **OCI image** format. You do not always need the Docker daemon to build or run them.
 

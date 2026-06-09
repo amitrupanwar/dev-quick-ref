@@ -1,101 +1,42 @@
-<style>
-@media screen {
-  body { color: #111; line-height: 1.5; font-family: system-ui, Segoe UI, Roboto, sans-serif; }
-  .cover-page { text-align: center; padding: 4em 1.5em 3em; margin-bottom: 1em; border-bottom: 2px solid #111; }
-  .cover-page h1 { border: none; font-size: 2.2em; margin: 0.5em 0 0; padding: 0; letter-spacing: -0.02em; }
-  .cover-logo { display: block; margin: 0 auto 1.25em; width: 200px; max-width: 50%; height: auto; }
-  .cover-author { font-size: 1.1em; margin-top: 2.5em; color: #333; }
-  h2 { border-left: 4px solid #e76f00; padding-left: 0.55em; margin-top: 1.5em; margin-bottom: 0.6em; }
-  h3 { margin-top: 1em; margin-bottom: 0.4em; font-size: 1.05em; color: #222; }
-  h2 + ol li, nav.print-toc ol li { margin: 0.4em 0; }
-  nav.print-toc ol { margin: 0 0 1.5em 0; padding-left: 1.6em; }
-  nav.print-toc a { color: #1d4ed8; text-decoration: none; }
-  nav.print-toc a:hover { text-decoration: underline; }
-  table { border-collapse: collapse; width: 100%; margin: 0.5em 0 1em; font-size: 0.95em; }
-  th, td { border: 1px solid #444; padding: 0.4em 0.55em; vertical-align: top; }
-  th { background: #e5e7eb; font-weight: 700; }
-  code { font-family: Consolas, Monaco, monospace; font-size: 0.9em; }
-  :not(pre) > code { background: #f3f4f6; padding: 0.12em 0.35em; border-radius: 3px; }
-  pre { background: #f3f4f6; border: 1px solid #d1d5db; padding: 0.75em 1em; overflow-x: auto; border-radius: 4px; margin: 0.5em 0 1em; line-height: 1.45; color: #111; }
-  pre code { background: none; padding: 0; }
-  strong, b { font-weight: 700; }
-}
-@media print {
-  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
-  @page :first { margin-bottom: 14mm; }
-  * { color: #000 !important; box-shadow: none !important; }
-  body { background: transparent !important; }
-  .cover-page { page-break-after: always; min-height: 85vh; padding-top: 20vh; border-bottom: 1pt solid #000; background: transparent !important; }
-  .cover-page h1 { font-size: 22pt; }
-  .cover-logo { width: 160px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .cover-author { font-size: 14pt; }
-  h2 {
-    border-left: 3pt solid #000; padding-left: 0.4em; font-size: 13pt;
-    break-before: page; page-break-before: always; break-after: avoid; page-break-after: avoid;
-  }
-  h2:first-of-type, h2.no-print-break { break-before: avoid; page-break-before: avoid; }
-  h3 { break-after: avoid; page-break-after: avoid; font-size: 11pt; }
-  h2 + p, h2 + ul, h2 + ol, h3 + p, h3 + ul { break-before: avoid; page-break-before: avoid; }
-  nav.print-toc { page-break-inside: avoid; margin-bottom: 1em; }
-  nav.print-toc ol { margin: 0; padding-left: 1.6em; font-size: 9.5pt; list-style: decimal; }
-  nav.print-toc a { text-decoration: none; color: #000 !important; }
-  table, th, td { border: 1pt solid #000 !important; }
-  th { background: #ddd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  pre {
-    border: 1pt solid #000 !important; background: #eee !important;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    break-inside: avoid; page-break-inside: avoid; font-size: 8pt;
-    white-space: pre-wrap; word-wrap: break-word;
-  }
-  table { break-inside: avoid; page-break-inside: avoid; font-size: 9pt; }
-  a { text-decoration: underline; }
-  a[href^="#"]::after { content: ""; }
-}
-</style>
+<p align="center">
+  <img src="java-logo.svg" alt="Java" width="320" />
+</p>
 
-<div class="cover-page">
+# Java Quick Reference Guide
 
-<img class="cover-logo" src="java-logo.svg" alt="Java" />
-
-<h1>Java Quick Reference Guide</h1>
-
-<p class="cover-author"><strong>Prepared by:</strong> Amit Rupanwar</p>
-
-</div>
+**Prepared by:** Amit Rupanwar
 
 ---
 
-<h2 class="no-print-break">Table of Contents</h2>
+## Table of Contents
 
-<nav class="print-toc">
-<ol>
-<li><a href="#introduction">Introduction</a></li>
-<li><a href="#jvm-program-structure">JVM and program structure</a></li>
-<li><a href="#types-operators-control">Types, operators, and control flow</a></li>
-<li><a href="#strings-wrappers">Strings and wrappers</a></li>
-<li><a href="#oop-basics">OOP — classes, inheritance, polymorphism</a></li>
-<li><a href="#interfaces-abstract">Interfaces, abstract classes, and enums</a></li>
-<li><a href="#modifiers-object-methods">Modifiers and object methods</a></li>
-<li><a href="#generics">Generics (basics)</a></li>
-<li><a href="#collections">Collections framework</a></li>
-<li><a href="#lambdas-functional">Lambdas and functional interfaces (Java 8)</a></li>
-<li><a href="#streams">Streams API (Java 8)</a></li>
-<li><a href="#optional-datetime">Optional and java.time (Java 8)</a></li>
-<li><a href="#exceptions-io">Exceptions and I/O</a></li>
-<li><a href="#multithreading">Multithreading basics</a></li>
-<li><a href="#java-version-guide">Java 9 through 26 — version guide</a></li>
-<li><a href="#common-pitfalls">Common pitfalls and mistakes</a></li>
-<li><a href="#quick-recipes">Quick Recipes</a></li>
-<li><a href="#deep-dives">Core deep dives</a></li>
-<li><a href="#tricks">Tricks and shortcuts</a></li>
-<li><a href="#tricky-questions">Tricky questions (with answers)</a></li>
-<li><a href="#tips">Tips</a></li>
-</ol>
-</nav>
+1. [Introduction](#introduction)
+2. [JVM and program structure](#jvm-program-structure)
+3. [Types, operators, and control flow](#types-operators-control)
+4. [Strings and wrappers](#strings-wrappers)
+5. [OOP — classes, inheritance, polymorphism](#oop-basics)
+6. [Interfaces, abstract classes, and enums](#interfaces-abstract)
+7. [Modifiers and object methods](#modifiers-object-methods)
+8. [Generics (basics)](#generics)
+9. [Collections framework](#collections)
+10. [Lambdas and functional interfaces (Java 8)](#lambdas-functional)
+11. [Streams API (Java 8)](#streams)
+12. [Optional and java.time (Java 8)](#optional-datetime)
+13. [Exceptions and I/O](#exceptions-io)
+14. [Multithreading basics](#multithreading)
+15. [Java 9 through 26 — version guide](#java-version-guide)
+16. [Common pitfalls and mistakes](#common-pitfalls)
+17. [Quick Recipes](#quick-recipes)
+18. [Core deep dives](#deep-dives)
+19. [Tricks and shortcuts](#tricks)
+20. [Tricky questions (with answers)](#tricky-questions)
+21. [Tips](#tips)
 
 ---
+<a id="introduction"></a>
 
-<h2 id="introduction">Introduction</h2>
+## Introduction
+
 
 ### What is Java?
 
@@ -159,7 +100,10 @@ Source (.java)  →  javac  →  bytecode (.class)  →  JVM  →  native code (
 
 ---
 
-<h2 id="jvm-program-structure">JVM and program structure</h2>
+<a id="jvm-program-structure"></a>
+
+## JVM and program structure
+
 
 Java separates **compile time** (javac checks types and produces bytecode) from **run time** (JVM loads classes, allocates memory, runs GC, and JIT-compiles hot code to native instructions). You ship bytecode + libraries; the JVM on the target machine does the rest.
 
@@ -213,7 +157,10 @@ java -cp "lib/*:out" com.example.Main   # Linux/macOS — colon separator
 
 ---
 
-<h2 id="types-operators-control">Types, operators, and control flow</h2>
+<a id="types-operators-control"></a>
+
+## Types, operators, and control flow
+
 
 Java is **statically typed** — every variable has a type known at compile time. **Primitives** hold values directly; **reference types** hold a pointer-like reference to an object (or `null`). Mixing them (e.g. `int` vs `Integer`) triggers autoboxing — convenient but can hide null and performance costs in hot loops.
 
@@ -300,7 +247,10 @@ int len = arr.length;                 // Field, not method
 
 ---
 
-<h2 id="strings-wrappers">Strings and wrappers</h2>
+<a id="strings-wrappers"></a>
+
+## Strings and wrappers
+
 
 ### String (immutable)
 
@@ -342,7 +292,10 @@ Integer c = 200, d = 200;
 
 ---
 
-<h2 id="oop-basics">OOP — classes, inheritance, polymorphism</h2>
+<a id="oop-basics"></a>
+
+## OOP — classes, inheritance, polymorphism
+
 
 **Encapsulation** hides internal state behind methods so invariants hold (e.g. age never negative). **Inheritance** models *is-a* and reuses code. **Polymorphism** lets you treat different subtypes through a common supertype; the JVM picks the **actual** method at run time (**virtual dispatch**).
 
@@ -446,7 +399,10 @@ public class Outer {
 
 ---
 
-<h2 id="interfaces-abstract">Interfaces, abstract classes, and enums</h2>
+<a id="interfaces-abstract"></a>
+
+## Interfaces, abstract classes, and enums
+
 
 An **interface** defines a **contract** (what a type can do). An **abstract class** can share **state and partial implementation** among closely related types. Since Java 8, interfaces can carry `default` and `static` methods so you can evolve APIs without breaking every implementor.
 
@@ -514,7 +470,10 @@ for (Status st : Status.values()) { }
 
 ---
 
-<h2 id="modifiers-object-methods">Modifiers and object methods</h2>
+<a id="modifiers-object-methods"></a>
+
+## Modifiers and object methods
+
 
 ### Access modifiers
 
@@ -593,7 +552,10 @@ public @interface Timed { }
 
 ---
 
-<h2 id="generics">Generics (basics)</h2>
+<a id="generics"></a>
+
+## Generics (basics)
+
 
 Generics let the compiler enforce **type consistency** at compile time so you avoid casts and catch bugs before run time. They do not create separate runtime classes per type argument because of **type erasure** (backward compatibility with pre-Java 5 bytecode).
 
@@ -633,7 +595,10 @@ void copy(List<? super Integer> dest, List<? extends Integer> src) {
 
 ---
 
-<h2 id="collections">Collections framework</h2>
+<a id="collections"></a>
+
+## Collections framework
+
 
 The **Collection** hierarchy gives shared interfaces; you choose the **implementation** for access patterns and ordering. Pick by what you optimize: index access (`ArrayList`), insert/delete at ends (`LinkedList`), uniqueness (`Set`), key lookup (`Map`), or sorted order (`TreeSet`/`TreeMap` — O(log n) but requires ordering contract on keys/elements.
 
@@ -726,7 +691,10 @@ users.sort(Comparator.comparing(User::getName).reversed());
 
 ---
 
-<h2 id="lambdas-functional">Lambdas and functional interfaces (Java 8)</h2>
+<a id="lambdas-functional"></a>
+
+## Lambdas and functional interfaces (Java 8)
+
 
 A **lambda** is syntactic sugar for an anonymous implementation of a **functional interface** (one abstract method). The compiler generates a **invokedynamic** / private method under the hood — you think in terms of behaviour passed as data, not inner class boilerplate.
 
@@ -779,7 +747,10 @@ Supplier<List<String>> factory = ArrayList::new;    // Constructor ref
 
 ---
 
-<h2 id="streams">Streams API (Java 8)</h2>
+<a id="streams"></a>
+
+## Streams API (Java 8)
+
 
 A **Stream** is a sequence of elements supporting aggregate operations — **not** a data structure; it does not store elements. Built from collections, arrays, or generators. Streams encourage **declarative** pipelines (filter → map → reduce) but are not always faster than a plain `for` loop — clarity and composability are the main wins.
 
@@ -847,7 +818,10 @@ long sum = list.parallelStream().mapToInt(Integer::intValue).sum();
 
 ---
 
-<h2 id="optional-datetime">Optional and java.time (Java 8)</h2>
+<a id="optional-datetime"></a>
+
+## Optional and java.time (Java 8)
+
 
 ### Optional&lt;T&gt;
 
@@ -905,7 +879,10 @@ Period p = Period.between(startDate, endDate);
 
 ---
 
-<h2 id="exceptions-io">Exceptions and I/O</h2>
+<a id="exceptions-io"></a>
+
+## Exceptions and I/O
+
 
 Exceptions unwind the stack until a matching `catch` or the thread’s uncaught handler runs. **Checked** exceptions force callers to acknowledge recoverable failures (I/O, SQL). **Unchecked** (`RuntimeException`) usually signals bugs or unrecoverable states — do not catch `Exception` broadly unless you rethrow or translate at a boundary (e.g. REST error mapper).
 
@@ -972,7 +949,10 @@ try (InputStream in = new FileInputStream("in.bin");
 
 ---
 
-<h2 id="multithreading">Multithreading basics</h2>
+<a id="multithreading"></a>
+
+## Multithreading basics
+
 
 Each **thread** has its own stack; **heap objects are shared**. Without coordination, two threads can interleave updates and corrupt state. **`start()`** creates a new call stack and schedules the thread; calling **`run()`** directly just runs code in the **current** thread like a normal method.
 
@@ -1056,7 +1036,10 @@ String result = future.get(5, TimeUnit.SECONDS);    // Timeout avoids indefinite
 
 ---
 
-<h2 id="java-version-guide">Java 9 through 26 — version guide</h2>
+<a id="java-version-guide"></a>
+
+## Java 9 through 26 — version guide
+
 
 Incremental **language and library** changes after the Java 8 core (above). Non-LTS releases add features quickly; **LTS** versions (11, 17, 21, 25) are what most teams standardize on in production.
 
@@ -1568,7 +1551,10 @@ Non-LTS — public updates until ~September 2026; plan upgrades to **Java 27** o
 
 ---
 
-<h2 id="common-pitfalls">Common pitfalls and mistakes</h2>
+<a id="common-pitfalls"></a>
+
+## Common pitfalls and mistakes
+
 
 Quick reference for frequent bugs. For **why** they happen (memory model, iterators, hash contracts), see [Core deep dives](#deep-dives) and [Tricky questions](#tricky-questions).
 
@@ -1595,7 +1581,10 @@ Quick reference for frequent bugs. For **why** they happen (memory model, iterat
 
 ---
 
-<h2 id="quick-recipes">Quick Recipes</h2>
+<a id="quick-recipes"></a>
+
+## Quick Recipes
+
 
 Copy-paste patterns for everyday tasks. Adjust types and null-handling for your domain.
 
@@ -1682,7 +1671,10 @@ User user = userFuture.get(10, TimeUnit.SECONDS);
 
 ---
 
-<h2 id="deep-dives">Core deep dives</h2>
+<a id="deep-dives"></a>
+
+## Core deep dives
+
 
 Explanations that tie together language rules, JVM behaviour, and production debugging. Read these when a pitfall or tricky question points here.
 
@@ -1789,7 +1781,10 @@ public class Order implements Serializable {
 
 ---
 
-<h2 id="tricks">Tricks and shortcuts</h2>
+<a id="tricks"></a>
+
+## Tricks and shortcuts
+
 
 Small patterns that save lines or avoid common bugs — not replacements for clear structure when code gets complex.
 
@@ -1884,7 +1879,10 @@ jmap -histo:live <pid>                 # Object histogram (brief pause)
 
 ---
 
-<h2 id="tricky-questions">Tricky questions (with answers)</h2>
+<a id="tricky-questions"></a>
+
+## Tricky questions (with answers)
+
 
 Short “gotcha” scenarios — read the **why**, not just the answer. If a topic feels thin, follow the link to [Core deep dives](#deep-dives).
 
@@ -1970,7 +1968,10 @@ Short “gotcha” scenarios — read the **why**, not just the answer. If a top
 
 ---
 
-<h2 id="tips">Tips</h2>
+<a id="tips"></a>
+
+## Tips
+
 
 Practical habits grouped by context — skim the subsection that matches what you are doing today.
 
