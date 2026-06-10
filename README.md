@@ -9,6 +9,7 @@ Personal quick reference guides for day-to-day development — commands, concept
 | Topic | Guide | Description |
 |-------|-------|-------------|
 | **Java** | [Java Quick Reference Guide](java/Java-Quick-Reference-Guide.md) | JVM, OOP, collections, Java 8–26, pitfalls, and deep dives |
+| | [Java Code Quality Guide](java/Java-Code-Quality-Guide.md) | Do's, don'ts, and habits to avoid production issues |
 | **Docker** | [Docker Quick Reference Guide](docker/Docker-Quick-Reference-Guide.md) | Images, containers, Compose, Swarm, and troubleshooting |
 | **Kubernetes** | [Kubernetes Quick Reference Guide](kubernetes/Kubernetes-Quick-Reference-Guide.md) | kubectl, workloads, networking, YAML, and troubleshooting |
 | **System design** | [system-design/](system-design/) | Architecture and design patterns *(coming soon)* |
@@ -18,7 +19,12 @@ Personal quick reference guides for day-to-day development — commands, concept
 
 ## Java
 
-**File:** [java/Java-Quick-Reference-Guide.md](java/Java-Quick-Reference-Guide.md)
+**Files:**
+
+- [java/Java-Quick-Reference-Guide.md](java/Java-Quick-Reference-Guide.md) — language reference
+- [java/Java-Code-Quality-Guide.md](java/Java-Code-Quality-Guide.md) — do's, don'ts, and code review checklist
+
+### Java Quick Reference Guide
 
 - [Introduction](java/Java-Quick-Reference-Guide.md#introduction)
 - [JVM and program structure](java/Java-Quick-Reference-Guide.md#jvm-program-structure)
@@ -41,6 +47,25 @@ Personal quick reference guides for day-to-day development — commands, concept
 - [Tricks and shortcuts](java/Java-Quick-Reference-Guide.md#tricks)
 - [Tricky questions (with answers)](java/Java-Quick-Reference-Guide.md#tricky-questions)
 - [Tips](java/Java-Quick-Reference-Guide.md#tips)
+
+### Java Code Quality Guide
+
+- [How to use this guide](java/Java-Code-Quality-Guide.md#how-to-use)
+- [Naming and readability](java/Java-Code-Quality-Guide.md#naming-readability)
+- [Null safety and validation](java/Java-Code-Quality-Guide.md#null-safety)
+- [Collections, generics, and objects](java/Java-Code-Quality-Guide.md#collections-generics)
+- [Exceptions and error handling](java/Java-Code-Quality-Guide.md#exceptions)
+- [Concurrency and threading](java/Java-Code-Quality-Guide.md#concurrency)
+- [Streams, lambdas, and Optional](java/Java-Code-Quality-Guide.md#streams-lambdas)
+- [OOP, APIs, and design](java/Java-Code-Quality-Guide.md#oop-design)
+- [I/O, resources, and time](java/Java-Code-Quality-Guide.md#io-resources)
+- [Security and data handling](java/Java-Code-Quality-Guide.md#security)
+- [Logging, testing, and maintainability](java/Java-Code-Quality-Guide.md#logging-testing)
+- [Money, numbers, and precision](java/Java-Code-Quality-Guide.md#money-numbers)
+- [API, JSON, and external boundaries](java/Java-Code-Quality-Guide.md#api-json)
+- [Performance smells](java/Java-Code-Quality-Guide.md#performance)
+- [Anti-pattern quick reference](java/Java-Code-Quality-Guide.md#anti-patterns)
+- [Code review checklist](java/Java-Code-Quality-Guide.md#review-checklist)
 
 ## Docker
 
